@@ -21,13 +21,13 @@ jobs:
         working-directory: ${{ env.WORKING_DIRECTORY }}
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
 
       # tar is required for cargo cache
       - run: apk add --no-cache tar
 
       - name: Set up cargo cache
-        uses: actions/cache@v3
+        uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3.5.0
         with:
           path: |
             ~/.cargo/bin/
@@ -42,13 +42,13 @@ jobs:
         run: optimize.sh .
 
       - name: Upload contracts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: contracts
           path: ${{ env.WORKING_DIRECTORY }}/artifacts/*
 
       - name: release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: ${{ env.WORKING_DIRECTORY }}/artifacts/*
