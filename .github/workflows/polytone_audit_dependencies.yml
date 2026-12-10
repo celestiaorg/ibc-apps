@@ -19,11 +19,11 @@ jobs:
       run:
         working-directory: ${{ env.WORKING_DIRECTORY }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       # Hack to get around requirement for audit-check to use top-level dir
       # Use cp -rT to also include hidden directories (e.g. .cargo/audit.toml)
       - run: cp -rT $GITHUB_WORKSPACE/${{ env.WORKING_DIRECTORY }} $GITHUB_WORKSPACE
         working-directory: ${{ github.workspace }}
-      - uses: actions-rs/audit-check@v1.2.0
+      - uses: actions-rs/audit-check@35b7b53b1e25b55642157ac01b4adceb5b9ebef3 # v1.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
